@@ -31,7 +31,10 @@ android {
 
     packaging {
         resources {
-            excludes += setOf("META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*")
+            excludes += setOf(
+                "META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*",
+                "META-INF/CONTRIBUTORS.md", "META-INF/*.md", "META-INF/*.txt"
+            )
         }
     }
 }
