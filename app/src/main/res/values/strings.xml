@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Japan lecture</string>
+    <string name="service_description">Japan lecture lit le texte affiché à l\'écran pour afficher sa traduction en japonais (avec furigana) juste au-dessus. Rien n\'est envoyé sur Internet : la traduction se fait sur le téléphone.</string>
+</resources>
