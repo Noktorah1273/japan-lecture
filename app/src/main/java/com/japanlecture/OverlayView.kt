@@ -43,6 +43,27 @@ class OverlayView(context: Context) : View(context) {
     private var labels: List<Label> = emptyList()
     private val loc = IntArray(2)
 
+    /** Petit badge en bas de l'écran qui dit ce que fait l'app. */
+    var status: String? = null
+        set(value) { field = value; invalidate() }
+
+    private val statusPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.WHITE
+        textSize = dp(10f)
+    }
+    private val statusBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.argb(200, 194, 24, 91)
+    }
+
+    private fun drawStatus(canvas: Canvas) {
+        val s = status ?: return
+        val w = statusPaint.measureText(s) + dp(12f)
+        val h = dp(18f)
+        val r = RectF(dp(8f), height - h - dp(56f), dp(8f) + w, height - dp(56f))
+        canvas.drawRoundRect(r, h / 2, h / 2, statusBg)
+        canvas.drawText(s, r.left + dp(6f), r.bottom - dp(5f), statusPaint)
+    }
+
     fun setLabels(newLabels: List<Label>) {
         labels = newLabels
         invalidate()
@@ -90,6 +111,7 @@ class OverlayView(context: Context) : View(context) {
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+        drawStatus(canvas)
         if (labels.isEmpty()) return
         getLocationOnScreen(loc)
         val screenW = width.toFloat()

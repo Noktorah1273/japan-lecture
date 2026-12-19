@@ -112,7 +112,7 @@ class MainActivity : AppCompatActivity() {
                 )
                 Furigana.warmUp()
                 "✅ Prêt ! Les langues sont installées."
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 "❌ Échec du téléchargement : ${e.message}. Vérifie ta connexion et réessaie."
             }
             runOnUiThread { downloadInfo.text = msg }
@@ -124,7 +124,7 @@ class MainActivity : AppCompatActivity() {
         worker.execute {
             val msg = try {
                 JapaneseTranslator.translate(s)?.let { Furigana.toPlain(it) } ?: "(rien à traduire)"
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 "❌ ${e.message}"
             }
             runOnUiThread { testResult.text = msg }
